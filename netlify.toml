@@ -1,0 +1,13 @@
+# The site lives in the frontend/ folder (Vite + React).
+[build]
+  base = "frontend"
+  # node_modules in the repo was installed on Windows (no Linux binaries,
+  # no executable bits), so reinstall dependencies before building.
+  command = "rm -rf node_modules && npm install --no-audit --no-fund && npm run build"
+  publish = "dist"
+
+# Single-page app: serve index.html for any unknown path.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
